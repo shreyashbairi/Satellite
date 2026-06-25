@@ -1,0 +1,39 @@
+# Satellite — local backtesting + paper-trading harness. Python 3.12.
+#
+# Dependency note (important): the open-source `vectorbt` (0.26.2, its last
+# release) hard-pins `numpy<2.0.0`, while the current PyPI `pandas-ta` (0.4.x)
+# now requires `numpy>=2.2.6`. Those two cannot coexist. Since vectorbt is the
+# primary engine, this project stays on numpy<2 and uses OpenBB's maintained
+# pandas-ta fork (`pandas-ta-openbb`), which still imports as `pandas_ta` and
+# only needs `numpy>=1.26.4`. strategy.py also has a pure-pandas fallback so it
+# runs even if pandas_ta is unavailable.
+
+# --- core numerics (numpy held < 2.0 for vectorbt/numba) ---
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3              # >=1.15.3 required by pandas-ta-openbb; OK on numpy 1.26
+
+# --- technical indicators (pandas-ta API, numpy<2 compatible) ---
+pandas-ta-openbb==0.4.24   # imports as `pandas_ta`
+statsmodels==0.14.4        # pulled by pandas-ta-openbb; pin for reproducibility
+
+# --- fast vector backtests (primary) ---
+numba==0.60.0
+vectorbt==0.26.2
+plotly==5.24.1            # vectorbt 0.26.2 needs plotly<6 (it uses the removed `heatmapgl` template)
+
+# --- event-driven backtests (commission + slippage) ---
+backtrader==1.9.78.123
+
+# --- market data + paper execution ---
+alpaca-py==0.33.1
+
+# --- offline sentiment preprocessing (local LLM, never in the loop) ---
+ollama==0.3.3
+
+# --- config / storage / utils ---
+python-dotenv==1.0.1
+pyarrow==17.0.0
+
+# --- tests ---
+pytest==8.3.4

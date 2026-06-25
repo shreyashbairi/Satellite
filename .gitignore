@@ -1,0 +1,27 @@
+# Secrets — NEVER commit these
+.env
+.env.local
+
+# Cached market data + generated artifacts (sentiment parquet, OHLCV cache)
+data/
+
+# Logs
+logs/
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
